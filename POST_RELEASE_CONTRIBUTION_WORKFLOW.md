@@ -7,6 +7,7 @@ Use this workflow when a usage insight, correction, or community observation may
 1. Issue/comment only
 
    Default for most usage insights. The contribution stays in GitHub issue or comment form, with labels or status only. No repository content changes are required.
+   Rich private field reviews should usually start here after sanitization, even when the private evidence is extensive.
 
 2. Maintenance report only
 
@@ -53,6 +54,7 @@ Treat the PR #25 pattern as the exception. The default post-release path is the 
 
 - Does this observation need active retrieval, or is an issue/comment enough?
 - Would a maintenance report preserve the lesson without adding route surface?
+- Is the lesson from private project evidence reduced to a general pattern without project names, paths, logs, secrets, or business context?
 - If a candidate card is proposed, does it pass every threshold above?
 - Are route updates limited to the smallest files that real users or AI coaches need?
 - Is any full chunk-style metadata justified by a concrete repository contract?
