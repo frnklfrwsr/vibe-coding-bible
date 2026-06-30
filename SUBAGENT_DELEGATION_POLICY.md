@@ -18,6 +18,8 @@ Do not use subagents when one focused pass is enough, when the task is vague, wh
 - Codex Review comment classification;
 - PR diff scope check;
 - web-user flow dry run.
+- adversarial review of "done" claims or sensitive transition gates;
+- active-surface audit that distinguishes current docs/contracts from backups, generated artifacts, and ignored agent folders.
 
 ## Unsuitable tasks
 
@@ -44,6 +46,7 @@ The parent agent must:
 - prevent recursive subagent spawning;
 - avoid waiting indefinitely;
 - review cited evidence before acting;
+- verify that cited evidence comes from current active surfaces, not stale backups or generated artifacts;
 - decide final content and edits;
 - run validation or build checks;
 - own the commit, PR body, and review response;

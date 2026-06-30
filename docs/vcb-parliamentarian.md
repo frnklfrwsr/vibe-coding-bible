@@ -23,7 +23,8 @@ Gatekeeping mode is reserved for sensitive transitions: first repo mutation, dep
 - before dependency or tool adoption;
 - before PR creation;
 - before merge, deploy, or release;
-- when Codex says "done".
+- when Codex says "done";
+- at commit or handoff boundaries in long-running multi-agent projects.
 
 ## What it checks
 
@@ -34,6 +35,7 @@ Gatekeeping mode is reserved for sensitive transitions: first repo mutation, dep
 - VCB shortcut guardrails were considered;
 - budget or usage constraints were considered;
 - contribution opportunity was considered.
+- durable project requirements, status, or dashboard surfaces are current when the project depends on them.
 
 ## Minimal existing-project smoke-test inventory
 
@@ -42,6 +44,7 @@ For advisory mode in an existing project, inspect only the smallest safe invento
 - README or project overview;
 - durable project instructions such as `AGENTS.md`;
 - project state or planning file if present;
+- project requirements, roadmap, or status dashboard if present;
 - package/project config;
 - `.gitignore`;
 - git branch and status;
@@ -56,6 +59,25 @@ Guardrails:
 - If a path looks sensitive, report its presence by name/category only.
 - Keep the Parliamentarian read-only.
 - Escalate from advisory to gatekeeping only for sensitive transitions such as PR, merge, deploy, release, production data, credentials, dependency adoption, or high-blast-radius mutation.
+
+## Project requirements as context anchor
+
+For long-running or multi-agent projects, a durable requirements document, roadmap, or generated dashboard can be the project context anchor. Inspect the smallest current surface that shows requirement IDs, status, evidence, blockers, or remaining work.
+
+At commit, PR, handoff, or "done" checkpoints, ask whether:
+
+- affected requirement status, evidence, or blocker fields were updated;
+- generated dashboards or progress reports were refreshed if users rely on them;
+- the final summary names the requirement, task, or checkpoint it completed;
+- stale requirement notes or dashboards could mislead the next agent.
+
+If no requirements document exists, advisory mode may suggest a small one for complex projects. Do not require it for low-risk prototypes.
+
+## Active-surface audit
+
+For mature projects, distinguish active sources from backups, generated outputs, ignored agent folders, migration artifacts, and evidence or data folders. Prefer current contracts, README files, status files, manifests, and test or build scripts. Treat backed-up or ignored artifacts as historical unless an active document routes there.
+
+Do not read sensitive evidence folders to prove this. Report their presence by path or category only.
 
 ## What it must not do
 
